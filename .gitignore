@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+models/
+node_modules/
+.output/
+.wrangler/
+*.zip
+*.docx
+*.local
+.env
+.env.*

@@ -1,0 +1,189 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SILENT CO-DRIVER design system — Nothing OS inspired.
+ * Pitch black canvas, stark white type, Nothing Red accent.
+ * All colors use oklch. Never hardcode colors in components.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-calm: var(--calm);
+  --color-tired: var(--tired);
+  --color-stressed: var(--stressed);
+  --color-surface: var(--surface);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-dot: "Space Mono", ui-monospace, monospace;
+  --animate-pulse-dot: pulse-dot 1.4s ease-in-out infinite;
+  --animate-bar: bar 0.9s ease-in-out infinite;
+  --animate-flicker: flicker 3s linear infinite;
+  --animate-blink: blink 1s steps(1, end) infinite;
+  --animate-ambient: ambient 2.2s ease-in-out infinite;
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(1 0 0);
+  --surface: oklch(0.24 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.62 0.245 25.5);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.24 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.66 0 0);
+  --accent: oklch(0.62 0.245 25.5);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.62 0.245 25.5);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.27 0 0);
+  --input: oklch(0.27 0 0);
+  --ring: oklch(0.62 0.245 25.5);
+  --calm: oklch(0.82 0.17 150);
+  --tired: oklch(0.79 0.14 82);
+  --stressed: oklch(0.62 0.245 25.5);
+  --chart-1: oklch(0.62 0.245 25.5);
+  --chart-2: oklch(0.82 0.17 150);
+  --chart-3: oklch(0.79 0.14 82);
+  --chart-4: oklch(1 0 0);
+  --chart-5: oklch(0.66 0 0);
+}
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility dot-text {
+  font-family: var(--font-dot);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+}
+
+@utility glow-red {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--stressed) 45%, transparent),
+    0 0 28px color-mix(in oklab, var(--stressed) 35%, transparent);
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 12%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 6px 6px;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--stressed) 60%, transparent);
+  }
+  50% {
+    opacity: 0.5;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--stressed) 0%, transparent);
+  }
+}
+
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes ambient {
+  0%,
+  100% {
+    transform: scaleY(0.6);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1.8);
+    opacity: 1;
+  }
+}
